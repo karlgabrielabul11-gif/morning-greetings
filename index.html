@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Good Morning 🌅</title>
+
+    <style>
+        /* ================================
+           BASIC RESET
+        ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            overflow-x: hidden;
+
+            color: #333;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #172554 0%,
+                    #405da8 25%,
+                    #f59e61 65%,
+                    #ffe0a8 100%
+                );
+
+            transition:
+                background 2s ease;
+        }
+
+
+        /* ================================
+           SKY
+        ================================= */
+
+        .sky {
+            position: fixed;
+            inset: 0;
+
+            overflow: hidden;
+
+            z-index: -10;
+
+            pointer-events: none;
+        }
+
+
+        /* ================================
+           STARS
+        ================================= */
+
+        .stars {
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                radial-gradient(
+                    circle,
+                    rgba(255,255,255,0.95) 1px,
+                    transparent 2px
+                );
+
+            background-size: 80px 80px;
+
+            animation:
+                starsFade 7s ease forwards;
+        }
+
+        @keyframes starsFade {
+
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+
+        /* ================================
+           SUNRISE
+        ================================= */
+
+        .sun {
+            position: absolute;
+
+            width: 160px;
+            height: 160px;
+
+            left: 50%;
+
+            bottom: -190px;
+
+            transform:
+                translateX(-50%);
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #fffbd1 0%,
+                    #ffe066 45%,
+                    #ffb703 100%
+                );
+
+            box-shadow:
+                0 0 40px
+                rgba(255,214,102,0.9),
+
+                0 0 100px
+                rgba(255,183,3,0.7),
+
+                0 0 180px
+                rgba(255,183,3,0.45);
+
+            animation:
+                sunrise
+                7s
+                cubic-bezier(
+                    0.22,
+                    1,
+                    0.36,
+                    1
+                )
+                forwards;
+        }
+
+        @keyframes sunrise {
+
+            0% {
+                bottom: -190px;
+            }
+
+            100% {
+                bottom: 62%;
+            }
+        }
+
+
+        /* ================================
+           CLOUDS
+        ================================= */
+
+        .cloud {
+            position: absolute;
+
+            width: 170px;
+            height: 55px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.7
+                );
+
+            border-radius: 50px;
+
+            animation:
+                cloudMove
+                45s
+                linear
+                infinite;
+        }
+
+        .cloud::before {
+            content: "";
+
+            position: absolute;
+
+            width: 80px;
+            height: 80px;
+
+            left: 20px;
+            bottom: 12px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.7
+                );
+        }
+
+        .cloud::after {
+            content: "";
+
+            position: absolute;
+
+            width: 95px;
+            height: 95px;
+
+            right: 10px;
+            bottom: 10px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.7
+                );
+        }
+
+        .cloud-one {
+            top: 15%;
+            left: -300px;
+        }
+
+        .cloud-two {
+            top: 30%;
+            left: -350px;
+
+            transform: scale(0.7);
+
+            animation-delay: 8s;
+        }
+
+        .cloud-three {
+            top: 10%;
+            left: -300px;
+
+            transform: scale(0.5);
+
+            animation-delay: 17s;
+        }
+
+        @keyframes cloudMove {
+
+            from {
+                left: -350px;
+            }
+
+            to {
+                left: 110%;
+            }
+        }
+
+
+        /* ================================
+           MAIN CONTAINER
+        ================================= */
+
+        .page {
+            min-height: 100vh;
+
+            padding:
+                40px 20px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+
+        /* ================================
+           MAIN CARD
+        ================================= */
+
+        .card {
+            width: 100%;
+
+            max-width: 880px;
+
+            padding: 45px;
+
+            text-align: center;
+
+            border-radius: 35px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.88
+                );
+
+            backdrop-filter:
+                blur(18px);
+
+            -webkit-backdrop-filter:
+                blur(18px);
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.8
+                );
+
+            box-shadow:
+                0 30px 70px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.25
+                );
+
+            animation:
+                cardAppear
+                1.2s
+                ease;
+        }
+
+        @keyframes cardAppear {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(40px)
+                    scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        /* ================================
+           HEADER
+        ================================= */
+
+        .sun-icon {
+            font-size: 72px;
+
+            display: inline-block;
+
+            margin-bottom: 5px;
+
+            animation:
+                floatingSun
+                3s
+                ease-in-out
+                infinite;
+        }
+
+        @keyframes floatingSun {
+
+            0%,
+            100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-10px);
+            }
+        }
+
+        h1 {
+            font-size:
+                clamp(
+                    36px,
+                    6vw,
+                    55px
+                );
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #f07800,
+                    #ff9f43,
+                    #e67e22
+                );
+
+            -webkit-background-clip:
+                text;
+
+            background-clip: text;
+
+            -webkit-text-fill-color:
+                transparent;
+        }
+
+        .subtitle {
+            color: #666;
+
+            font-size: 17px;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* ================================
+           DATE AND TIME
+        ================================= */
+
+        .date {
+            font-size: 17px;
+
+            color: #666;
+
+            margin-bottom: 5px;
+        }
+
+        .time {
+            font-size:
+                clamp(
+                    28px,
+                    5vw,
+                    40px
+                );
+
+            font-weight: 700;
+
+            color: #333;
+
+            margin-bottom: 28px;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* ================================
+           DIVIDER
+        ================================= */
+
+        .divider {
+            width: 100px;
+
+            height: 4px;
+
+            margin:
+                0 auto 28px;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ffb347,
+                    #ff8c42
+                );
+        }
+
+
+        /* ================================
+           QUESTION
+        ================================= */
+
+        .question {
+            font-size: 21px;
+
+            font-weight: 600;
+
+            color: #444;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ================================
+           EMOTIONS
+        ================================= */
+
+        .emotions {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 14px;
+        }
+
+        .emotion {
+            border: none;
+
+            outline: none;
+
+            padding:
+                18px 10px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.95
+                );
+
+            color: #444;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                all 0.3s ease;
+
+            box-shadow:
+                0 5px 15px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.07
+                );
+        }
+
+        .emotion-icon {
+            display: block;
+
+            font-size: 34px;
+
+            margin-bottom: 7px;
+        }
+
+        .emotion:hover {
+            transform:
+                translateY(-7px);
+
+            box-shadow:
+                0 15px 28px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.13
+                );
+        }
+
+        .emotion:active {
+            transform:
+                scale(0.96);
+        }
+
+
+        /* ================================
+           GREETING BOX
+        ================================= */
+
+        #greeting {
+            display: none;
+
+            margin-top: 30px;
+
+            padding:
+                32px 28px;
+
+            border-radius: 28px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(
+                        255,
+                        255,
+                        255,
+                        0.97
+                    ),
+                    rgba(
+                        255,
+                        245,
+                        220,
+                        0.97
+                    )
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    190,
+                    100,
+                    0.3
+                );
+
+            box-shadow:
+                0 15px 35px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.08
+                );
+
+            animation:
+                greetingAppear
+                0.7s
+                ease;
+        }
+
+        @keyframes greetingAppear {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    scale(0.92)
+                    translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    scale(1)
+                    translateY(0);
+            }
+        }
+
+        #emoji {
+            font-size: 70px;
+
+            margin-bottom: 10px;
+        }
+
+        #message {
+            font-size: 19px;
+
+            line-height: 1.8;
+
+            color: #444;
+        }
+
+        #quote {
+            margin-top: 14px;
+
+            font-size: 16px;
+
+            font-style: italic;
+
+            color: #888;
+        }
+
+
+        /* ================================
+           WORSHIP SECTION
+        ================================= */
+
+        .worship {
+            margin-top: 25px;
+
+            padding: 22px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff8e7,
+                    #fff1d6
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    180,
+                    80,
+                    0.3
+                );
+        }
+
+        .worship-icon {
+            font-size: 32px;
+
+            margin-bottom: 5px;
+        }
+
+        .worship-title {
+            font-size: 18px;
+
+            font-weight: 700;
+
+            color: #d66b00;
+        }
+
+        .worship-song {
+            margin-top: 5px;
+
+            font-size: 15px;
+
+            color: #666;
+        }
+
+
+        /* ================================
+           MUSIC BUTTON
+        ================================= */
+
+        .music-button {
+            margin-top: 25px;
+
+            padding:
+                15px 32px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff9f43,
+                    #f07800
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 20px
+                rgba(
+                    240,
+                    120,
+                    0,
+                    0.3
+                );
+
+            transition:
+                all 0.3s ease;
+        }
+
+        .music-button:hover {
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 12px 25px
+                rgba(
+                    240,
+                    120,
+                    0,
+                    0.4
+                );
+        }
+
+        .music-button:active {
+            transform:
+                scale(0.97);
+        }
+
+        #musicStatus {
+            margin-top: 10px;
+
+            min-height: 20px;
+
+            font-size: 13px;
+
+            color: #888;
+        }
+
+
+        /* ================================
+           FOOTER
+        ================================= */
+
+        .footer {
+            margin-top: 30px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.08
+                );
+
+            color: #888;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+
+        /* ================================
+           MOBILE
+        ================================= */
+
+        @media (max-width: 700px) {
+
+            .page {
+                padding:
+                    25px 12px;
+            }
+
+            .card {
+                padding:
+                    30px 18px;
+
+                border-radius: 28px;
+            }
+
+            .emotions {
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 10px;
+            }
+
+            .emotion {
+                padding:
+                    15px 8px;
+            }
+
+            .sun {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+
+        @media (max-width: 400px) {
+
+            .card {
+                padding:
+                    25px 14px;
+            }
+
+            .emotion-icon {
+                font-size: 29px;
+            }
+
+            .emotion {
+                font-size: 14px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         ANIMATED BACKGROUND
+    =========================================== -->
+
+    <div class="sky">
+
+        <div class="stars"></div>
+
+        <div class="sun"></div>
+
+        <div class="cloud cloud-one"></div>
+
+        <div class="cloud cloud-two"></div>
+
+        <div class="cloud cloud-three"></div>
+
+    </div>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="page">
+
+        <section class="card">
+
+
+            <!-- HEADER -->
+
+            <div class="sun-icon">
+                🌅
+            </div>
+
+            <h1>
+                Good Morning!
+            </h1>
+
+            <p class="subtitle">
+                A new morning, a new blessing.
+            </p>
+
+
+            <!-- DATE -->
+
+            <div
+                class="date"
+                id="date">
+            </div>
+
+
+            <!-- TIME -->
+
+            <div
+                class="time"
+                id="time">
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <!-- EMOTION QUESTION -->
+
+            <div class="question">
+                How are you feeling
+                this morning?
+            </div>
+
+
+            <!-- EMOTION BUTTONS -->
+
+            <div class="emotions">
+
+                <button
+                    class="emotion"
+                    type="button"
+                    onclick="showGreeting('happy')">
+
+                    <span class="emotion-icon">
+                        😊
+                    </span>
+
+                    Happy
+
+                </button>
+
+
+                <button
+                    class="emotion"
+                    type="button"
+                    onclick="showGreeting('excited')">
+
+                    <span class="emotion-icon">
+                        🤩
+                    </span>
+
+                    Excited
+
+                </button>
+
+
+                <button
+                    class="emotion"
+                    type="button"
+                    onclick="showGreeting('calm')">
+
+                    <span class="emotion-icon">
+                        😌
+                    </span>
+
+                    Calm
+
+                </button>
+
+
+                <button
+                    class="emotion"
+                    type="button"
+                    onclick="showGreeting('sad')">
+
+                    <span class="emotion-icon">
+                        😔
+                    </span>
+
+                    Sad
+
+                </button>
+
+
+                <button
+                    class="emotion"
+                    type="button"
+                    onclick="showGreeting('tired')">
+
+                    <span class="emotion-icon">
+                        😴
+                    </span>
+
+                    Tired
+
+                </button>
+
+
+                <button
+                    class="emotion"
+                    type="button"
+                    onclick="showGreeting('stressed')">
+
+                    <span class="emotion-icon">
+                        😣
+                    </span>
+
+                    Stressed
+
+                </button>
+
+
+                <button
+                    class="emotion"
+                    type="button"
+                    onclick="showGreeting('motivated')">
+
+                    <span class="emotion-icon">
+                        💪
+                    </span>
+
+                    Motivated
+
+                </button>
+
+
+                <button
+                    class="emotion"
+                    type="button"
+                    onclick="showGreeting('grateful')">
+
+                    <span class="emotion-icon">
+                        🙏
+                    </span>
+
+                    Grateful
+
+                </button>
+
+            </div>
+
+
+            <!-- ======================================
+                 GREETING RESULT
+            ======================================= -->
+
+            <div id="greeting">
+
+                <div id="emoji">
+                    🌞
+                </div>
+
+                <p id="message"></p>
+
+                <p id="quote"></p>
+
+
+                <!-- WORSHIP -->
+
+                <div class="worship">
+
+                    <div class="worship-icon">
+                        🎵
+                    </div>
+
+                    <div class="worship-title">
+                        Morning Worship
+                    </div>
+
+                    <div class="worship-song">
+                        10,000 Reasons
+                        (Bless the Lord)
+                        — Worship Song
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 AUDIO
+            ======================================= -->
+
+            <audio
+                id="music"
+                preload="metadata">
+
+                <source
+                    src="./song.mp3"
+                    type="audio/mpeg">
+
+                Your browser does not support
+                the audio element.
+
+            </audio>
+
+
+            <!-- MUSIC BUTTON -->
+
+            <button
+                class="music-button"
+                id="musicButton"
+                type="button"
+                onclick="toggleMusic()">
+
+                🎵 Play Morning Worship
+
+            </button>
+
+
+            <div id="musicStatus"></div>
+
+
+            <!-- FOOTER -->
+
+            <div class="footer">
+
+                ✨ Start your day with
+                gratitude, faith, hope,
+                and love. ✨
+
+                <br>
+
+                May your morning be filled
+                with peace and blessings. 🙏
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script>
+
+        /* ==========================================
+           DATE AND TIME
+        =========================================== */
+
+        function updateDateTime() {
+
+            const now = new Date();
+
+
+            const dateOptions = {
+
+                weekday: "long",
+
+                year: "numeric",
+
+                month: "long",
+
+                day: "numeric"
+
+            };
+
+
+            document.getElementById("date")
+                .textContent =
+                now.toLocaleDateString(
+                    "en-US",
+                    dateOptions
+                );
+
+
+            document.getElementById("time")
+                .textContent =
+                now.toLocaleTimeString(
+                    "en-US",
+                    {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit"
+                    }
+                );
+
+        }
+
+
+        updateDateTime();
+
+        setInterval(
+            updateDateTime,
+            1000
+        );
+
+
+        /* ==========================================
+           DAILY GREETINGS
+        =========================================== */
+
+        const dailyGreetings = [
+
+            "Every morning is a fresh beginning. Make today count! ☀️",
+
+            "You woke up to another beautiful day. Take a moment to be thankful. 🌻",
+
+            "Today is another opportunity to learn, grow, and become better. 🌱",
+
+            "Start your morning with a grateful heart and a positive mind. 💛",
+
+            "You do not need a perfect day. Just make today meaningful. ✨",
+
+            "Take a deep breath. You have another beautiful day ahead of you. 🌅",
+
+            "Believe in yourself. Something wonderful may be waiting for you today. 🌈",
+
+            "Begin today with faith, hope, and gratitude. 🙏",
+
+            "Whatever today brings, remember that you are not alone. 🤍",
+
+            "Let your first thought this morning be gratitude. ☀️",
+
+            "A new day is a new opportunity to become better. 🌱",
+
+            "Wake up with faith and go through the day with courage. 💪",
+
+            "May your heart be peaceful and your mind filled with hope today. 🕊️",
+
+            "You have survived every difficult day before this one. Keep going. 🌻",
+
+            "Today is a gift. Open it with gratitude. 🎁"
+
+        ];
+
+
+        /* ==========================================
+           DAY OF YEAR
+        =========================================== */
+
+        function getDayOfYear() {
+
+            const now = new Date();
+
+            const start =
+                new Date(
+                    now.getFullYear(),
+                    0,
+                    0
+                );
+
+            const difference =
+                now - start;
+
+            const oneDay =
+                1000 *
+                60 *
+                60 *
+                24;
+
+            return Math.floor(
+                difference / oneDay
+            );
+
+        }
+
+
+        /* ==========================================
+           DAILY GREETING
+        =========================================== */
+
+        function showDailyGreeting() {
+
+            const day =
+                getDayOfYear();
+
+            const greeting =
+                dailyGreetings[
+                    day %
+                    dailyGreetings.length
+                ];
+
+
+            document.getElementById("emoji")
+                .textContent =
+                "🌞";
+
+
+            document.getElementById("message")
+                .textContent =
+                greeting;
+
+
+            document.getElementById("quote")
+                .textContent =
+                "A new morning is another reason to be grateful.";
+
+
+            document.getElementById("greeting")
+                .style.display =
+                "block";
+
+        }
+
+
+        /* ==========================================
+           EMOTION MESSAGES
+        =========================================== */
+
+        const messages = {
+
+            happy: {
+
+                emoji: "😊",
+
+                message:
+                    "Good morning! Your happiness is a beautiful way to begin the day. Keep your positive energy and share your smile with others! 💛",
+
+                quote:
+                    "Happiness grows when it is shared."
+
+            },
+
+
+            excited: {
+
+                emoji: "🤩",
+
+                message:
+                    "Good morning! Something exciting may be waiting for you today. Embrace the moment and enjoy every little blessing! 🌟",
+
+                quote:
+                    "Every day can be a new adventure."
+
+            },
+
+
+            calm: {
+
+                emoji: "😌",
+
+                message:
+                    "Good morning. Take a deep breath and enjoy this peaceful moment. You don't have to rush everything. 🌿",
+
+                quote:
+                    "Peace begins with a calm heart."
+
+            },
+
+
+            sad: {
+
+                emoji: "😔",
+
+                message:
+                    "Good morning. It is okay if you are not feeling your best today. Be gentle with yourself and take things one step at a time. 🌻",
+
+                quote:
+                    "A difficult morning does not mean a difficult day."
+
+            },
+
+
+            tired: {
+
+                emoji: "😴",
+
+                message:
+                    "Good morning! If you're tired, take things slowly. Give yourself permission to breathe, rest, and take one step at a time. ☕",
+
+                quote:
+                    "Rest is also part of the journey."
+
+            },
+
+
+            stressed: {
+
+                emoji: "😣",
+
+                message:
+                    "Good morning. Take a deep breath. You don't have to solve everything today. Focus on one small step at a time. 🌱",
+
+                quote:
+                    "One step at a time is still progress."
+
+            },
+
+
+            motivated: {
+
+                emoji: "💪",
+
+                message:
+                    "Good morning! You have another opportunity to grow and achieve something meaningful today. Believe in yourself and keep moving forward! 🔥",
+
+                quote:
+                    "Small steps every day create big results."
+
+            },
+
+
+            grateful: {
+
+                emoji: "🙏",
+
+                message:
+                    "Good morning! Take a moment to appreciate the people, opportunities, and little blessings in your life. Another day is already a gift. 💛",
+
+                quote:
+                    "Gratitude makes ordinary moments extraordinary."
+
+            }
+
+        };
+
+
+        /* ==========================================
+           SHOW EMOTION
+        =========================================== */
+
+        function showGreeting(emotion) {
+
+            const data =
+                messages[emotion];
+
+
+            document.getElementById("emoji")
+                .textContent =
+                data.emoji;
+
+
+            document.getElementById("message")
+                .textContent =
+                data.message;
+
+
+            document.getElementById("quote")
+                .textContent =
+                data.quote;
+
+
+            const greeting =
+                document.getElementById(
+                    "greeting"
+                );
+
+
+            greeting.style.display =
+                "block";
+
+
+            greeting.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "center"
+
+            });
+
+        }
+
+
+        /* ==========================================
+           MUSIC
+        =========================================== */
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+
+        const musicButton =
+            document.getElementById(
+                "musicButton"
+            );
+
+
+        const musicStatus =
+            document.getElementById(
+                "musicStatus"
+            );
+
+
+        function toggleMusic() {
+
+            if (music.paused) {
+
+                music.play()
+
+                    .then(function () {
+
+                        musicButton.textContent =
+                            "⏸ Pause Morning Worship";
+
+                        musicStatus.textContent =
+                            "♪ Now Playing — Morning Worship";
+
+                    })
+
+                    .catch(function (error) {
+
+                        console.error(
+                            "Audio error:",
+                            error
+                        );
+
+                        musicStatus.textContent =
+                            "⚠️ Click the music button again to start.";
+
+                    });
+
+            }
+
+            else {
+
+                music.pause();
+
+                musicButton.textContent =
+                    "🎵 Play Morning Worship";
+
+                musicStatus.textContent =
+                    "Music paused.";
+
+            }
+
+        }
+
+
+        /* ==========================================
+           MUSIC FINISHED
+        =========================================== */
+
+        music.addEventListener(
+            "ended",
+            function () {
+
+                musicButton.textContent =
+                    "🎵 Play Morning Worship";
+
+                musicStatus.textContent =
+                    "Music finished. Have a blessed morning! 🙏";
+
+            }
+        );
+
+
+        /* ==========================================
+           AUDIO ERROR
+        =========================================== */
+
+        music.addEventListener(
+            "error",
+            function () {
+
+                musicStatus.textContent =
+                    "❌ song.mp3 could not be loaded. Make sure song.mp3 is beside this HTML file.";
+
+            }
+        );
+
+
+        /* ==========================================
+           LOAD DAILY GREETING
+        =========================================== */
+
+        window.addEventListener(
+            "load",
+            function () {
+
+                setTimeout(
+                    showDailyGreeting,
+                    1800
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
